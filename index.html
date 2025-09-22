@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteSmiths – Professional Website Creation</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8f9fa; color: #333; }
+    header { background: #1e3a8a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav a { color: white; margin-left: 1rem; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .hero { background: #3b82f6; color: white; padding: 4rem 2rem; text-align: center; }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .section { padding: 3rem 2rem; max-width: 1000px; margin: auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .card h3 { margin-top: 0; }
+    .reviews { display: grid; gap: 1rem; }
+    .review { background: white; padding: 1rem; border-left: 4px solid #1e3a8a; border-radius: 4px; }
+    footer { background: #1e3a8a; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+    .chatbot { position: fixed; bottom: 20px; right: 20px; background: #1e3a8a; color: white; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.5rem; }
+    .chat-window { position: fixed; bottom: 90px; right: 20px; width: 300px; max-height: 400px; background: white; border: 1px solid #ccc; border-radius: 8px; display: flex; flex-direction: column; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 0.5rem; font-size: 0.9rem; }
+    .chat-messages div { margin: 0.25rem 0; }
+    .chat-input { display: flex; border-top: 1px solid #ccc; }
+    .chat-input input { flex: 1; border: none; padding: 0.5rem; }
+    .chat-input button { background: #1e3a8a; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SiteSmiths</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>We Build Professional Websites for Your Business</h2>
+    <p>At SiteSmiths, we craft websites that look great, work fast, and help your business grow. Plus, our AI assistant is here to guide you 24/7.</p>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2>Our Pricing</h2>
+    <div class="pricing-grid">
+      <div class="card">
+        <h3>Beginner Website</h3>
+        <p><strong>$499 AUD</strong></p>
+        <ul>
+          <li>5 Pages</li>
+          <li>Responsive Design</li>
+          <li>Contact Form</li>
+          <li>Basic SEO</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Advanced Website</h3>
+        <p><strong>$1,299 AUD</strong></p>
+        <ul>
+          <li>Up to 15 Pages</li>
+          <li>Custom Design</li>
+          <li>E-commerce Ready</li>
+          <li>Advanced SEO</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pro Level Website</h3>
+        <p><strong>$2,499 AUD</strong></p>
+        <ul>
+          <li>Unlimited Pages</li>
+          <li>Full Custom Features</li>
+          <li>Integrations & Automations</li>
+          <li>Priority Support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <h2>Proof & Reviews</h2>
+    <div class="reviews">
+      <div class="review">⭐️⭐️⭐️⭐️⭐️ – "Fast, professional and great communication. Our cafe now gets more bookings!" – Emma P</div>
+      <div class="review">⭐️⭐️⭐️⭐️⭐️ – "They delivered a beautiful online store and taught us how to manage products. Excellent value." – Liam K</div>
+      <div class="review">⭐️⭐️⭐️⭐️ – "Very helpful and responsive. Small delay on payment setup but overall solid." – Zara M</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>📞 Phone: <strong>+61 4XX XXX XXX</strong></p>
+    <p>Email: <a href="mailto:info@sitesmiths.com">info@sitesmiths.com</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SiteSmiths. All rights reserved.</p>
+  </footer>
+
+  <div class="chatbot" onclick="toggleChat()">💬</div>
+  <div class="chat-window" id="chatWindow" style="display:none;">
+    <div class="chat-messages" id="chatMessages">
+      <div><strong>AI:</strong> Hi! I’m your SiteSmiths assistant. How can I help today?</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Type a message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chat = document.getElementById('chatWindow');
+      chat.style.display = (chat.style.display === 'none') ? 'flex' : 'none';
+    }
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if(!msg) return;
+      const messages = document.getElementById('chatMessages');
+      const userDiv = document.createElement('div');
+      userDiv.innerHTML = `<strong>You:</strong> ${msg}`;
+      messages.appendChild(userDiv);
+      input.value = '';
+      // Fake AI response for demo
+      setTimeout(() => {
+        const aiDiv = document.createElement('div');
+        aiDiv.innerHTML = `<strong>AI:</strong> Thanks for asking about "${msg}". One of our team will follow up!`;
+        messages.appendChild(aiDiv);
+        messages.scrollTop = messages.scrollHeight;
+      }, 700);
+    }
+  </script>
+</body>
+</html>
